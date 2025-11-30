@@ -1,0 +1,78 @@
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes stackPush {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes stackPop {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.8);
+    }
+}
+
+@keyframes queueEnqueue {
+    from {
+        opacity: 0;
+        transform: translateX(50px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes queueDequeue {
+    from {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-50px) scale(0.8);
+    }
+}
+
+@keyframes highlight {
+    0% {
+        background-color: #ffd93d;
+    }
+    50% {
+        background-color: #ff6b6b;
+    }
+    100% {
+        background-color: initial;
+    }
+}
+
+.highlight {
+    animation: highlight 1s ease;
+}
+
+.node-added {
+    animation: slideIn 0.5s ease;
+}
+
+.node-removed {
+    animation: stackPop 0.5s ease;
+}

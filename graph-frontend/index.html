@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Structure Visualizer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Data Structure Visualizer</h1>
+            <nav>
+                <button class="nav-btn active" data-target="graph">🌐 Graph</button>
+                <button class="nav-btn" data-target="tree">🌳 Tree</button>
+                <button class="nav-btn" data-target="linkedlist">🔗 Linked List</button>
+                <button class="nav-btn" data-target="stack">📚 Stack</button>
+                <button class="nav-btn" data-target="queue">📥 Queue</button>
+            </nav>
+        </header>
+
+        <main>
+          <!-- Graph Visualization -->
+<div id="graph" class="visualization active">
+    <div class="controls">
+        <div class="graph-type-selector">
+            <label>
+                <input type="radio" name="graphType" value="undirected" checked onchange="setGraphType(false)">
+                Undirected Graph
+            </label>
+            <label>
+                <input type="radio" name="graphType" value="directed" onchange="setGraphType(true)">
+                Directed Graph
+            </label>
+        </div>
+        
+        <div class="input-group">
+            <input type="text" id="graph-vertex" placeholder="Enter vertex">
+            <button onclick="addVertex()">➕ Add Vertex</button>
+        </div>
+        
+        <div class="input-group">
+            <input type="text" id="graph-edge1" placeholder="From vertex">
+            <input type="text" id="graph-edge2" placeholder="To vertex">
+            <button onclick="addEdge()">🔗 Add Edge</button>
+        </div>
+        
+        <button onclick="clearGraph()" class="btn-danger">🗑️ Clear Graph</button>
+    </div>
+    
+    <div class="graph-info">
+        <div id="graph-message" class="message"></div>
+        <div id="graph-type-indicator"></div>
+    </div>
+    
+    <div class="visualization-area">
+        <svg id="graph-svg" width="800" height="500"></svg>
+    </div>
+</div>
+
+            <!-- Tree Visualization -->
+           <!-- Tree Visualization -->
+<div id="tree" class="visualization">
+    <div class="controls">
+        <div class="control-section">
+            <h3>🌱 Root Operations</h3>
+            <div class="input-group">
+                <input type="text" id="tree-root" placeholder="Enter root value">
+                <button onclick="addRootNode()" class="btn-success">Add Root</button>
+            </div>
+        </div>
+        
+        <div class="control-section">
+            <h3>➕ Add Child Node</h3>
+            <div class="input-group">
+                <input type="text" id="tree-parent" placeholder="Parent value">
+                <input type="text" id="tree-child" placeholder="Child value">
+                <button onclick="addTreeNode()" class="btn-primary">Add Child</button>
+            </div>
+        </div>
+        
+        <div class="control-section">
+            <h3>🗑️ Remove Operations</h3>
+            <div class="input-group">
+                <input type="text" id="tree-remove" placeholder="Node to remove">
+                <button onclick="removeTreeNode()" class="btn-warning">Remove Node</button>
+                <button onclick="clearTree()" class="btn-danger">Clear Tree</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="tree-info">
+        <div id="tree-message" class="message"></div>
+    </div>
+    
+    <div class="visualization-area">
+        <div id="tree-container"></div>
+    </div>
+</div>
+
+            <!-- Linked List Visualization -->
+            <div id="linkedlist" class="visualization">
+                <div class="controls">
+                    <input type="text" id="ll-value" placeholder="Enter value">
+                    <button onclick="addLinkedListNode()">➕ Add Node</button>
+                    <input type="number" id="ll-position" placeholder="Position (0 for head)">
+                    <button onclick="addLinkedListNodeAtPosition()">📌 Add at Position</button>
+                    <input type="text" id="ll-remove" placeholder="Value to remove">
+                    <button onclick="removeLinkedListNode()" class="warning">➖ Remove Node</button>
+                    <button onclick="clearLinkedList()" class="danger">🗑️ Clear List</button>
+                </div>
+                <div class="visualization-area">
+                    <div id="linked-list-container"></div>
+                </div>
+            </div>
+
+            <!-- Stack Visualization -->
+            <div id="stack" class="visualization">
+                <div class="controls">
+                    <input type="text" id="stack-value" placeholder="Enter value">
+                    <button onclick="push()">📥 Push</button>
+                    <button onclick="pop()">📤 Pop</button>
+                    <button onclick="clearStack()" class="danger">🗑️ Clear Stack</button>
+                </div>
+                <div class="visualization-area">
+                    <div id="stack-container"></div>
+                </div>
+            </div>
+
+            <!-- Queue Visualization -->
+            <div id="queue" class="visualization">
+                <div class="controls">
+                    <input type="text" id="queue-value" placeholder="Enter value">
+                    <button onclick="enqueue()">📥 Enqueue</button>
+                    <button onclick="dequeue()">📤 Dequeue</button>
+                    <button onclick="clearQueue()" class="danger">🗑️ Clear Queue</button>
+                </div>
+                <div class="visualization-area">
+                    <div id="queue-container"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/graph.js"></script>
+    <script src="js/tree.js"></script>
+    <script src="js/linkedlist.js"></script>
+    <script src="js/stack.js"></script>
+    <script src="js/queue.js"></script>
+</body>
+</html>
